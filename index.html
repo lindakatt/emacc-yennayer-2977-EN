@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EM&amp;CC Yennayer 2977 — Amazigh Word Envelopes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Lora (Serif), DM Sans (Sans), Noto Sans Arabic, Noto Sans Tifinagh -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            arabic: ['"Noto Sans Arabic"', 'sans-serif'],
+            tifinagh: ['"Noto Sans Tifinagh"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Soft warm cream dot-grid background */
+    body {
+      background-color: #f8f6f2;
+      background-image: radial-gradient(#dfd9cf 1.15px, transparent 1.15px);
+      background-size: 24px 24px;
+      background-attachment: fixed;
+      color: #2f2d29;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Fixed non-interactive subtle olive tree background layer */
+    .olive-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.16;
+      overflow: hidden;
+    }
+
+    /* Gentle swaying animation for bottom olive trees */
+    .olive-sway-left {
+      transform-origin: bottom left;
+      animation: swayLeft 14s ease-in-out infinite;
+    }
+    .olive-sway-right {
+      transform-origin: bottom right;
+      animation: swayRight 16s ease-in-out infinite;
+    }
+    @keyframes swayLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(0.9deg); }
+    }
+    @keyframes swayRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-0.9deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .olive-sway-left, .olive-sway-right { animation: none; }
+    }
+
+    /* Envelope card shell */
+    .envelope-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(47, 45, 41, 0.08);
+      box-shadow: 0 8px 24px -6px rgba(47, 45, 41, 0.08), 0 2px 6px rgba(47, 45, 41, 0.04);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .envelope-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -8px rgba(47, 45, 41, 0.12), 0 4px 10px rgba(47, 45, 41, 0.05);
+    }
+
+    /* Top triangular envelope flap */
+    .envelope-flap {
+      position: relative;
+      height: 82px;
+      width: 100%;
+      cursor: pointer;
+    }
+    .envelope-crease {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      z-index: 2;
+    }
+
+    /* Wax seal embossed with Amazigh Yaz symbol (ⵣ) */
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      bottom: -23px;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-family: 'Noto Sans Tifinagh', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1;
+      z-index: 5;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.28), inset 0 -2px 5px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .wax-seal:hover {
+      transform: translateX(-50%) scale(1.08);
+    }
+    .wax-seal:active {
+      transform: translateX(-50%) scale(0.95);
+    }
+    .wax-seal::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      pointer-events: none;
+    }
+
+    /* Smooth open-letter reveal animation */
+    .letter-reveal {
+      animation: letterSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes letterSlideUp {
+      0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Modal animations */
+    .modal-backdrop {
+      animation: fadeIn 0.2s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-content {
+      animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Toast notification animation */
+    .toast-enter {
+      animation: toastPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes toastPop {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== FIXED SUBTLE OLIVE TREE BACKGROUND ==================== -->
+  <div class="olive-bg-layer" aria-hidden="true">
+    <!-- Top-Left Delicate Olive Branch -->
+    <svg class="absolute -top-2 -left-4 w-52 sm:w-68" viewBox="0 0 260 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-8,12 C48,38 112,62 198,94" stroke="#7d947b" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M38,34 C56,66 78,94 110,122" stroke="#7d947b" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M48,30 C64,12 88,10 100,22 C84,36 62,38 48,30 Z" fill="#7d947b"/>
+      <path d="M80,46 C98,28 122,28 134,40 C118,54 96,56 80,46 Z" fill="#7d947b"/>
+      <path d="M116,62 C136,44 160,46 170,58 C152,72 130,72 116,62 Z" fill="#7d947b"/>
+      <path d="M150,76 C172,60 196,64 206,78 C188,90 164,88 150,76 Z" fill="#7d947b"/>
+      <path d="M34,44 C14,56 4,76 14,88 C30,80 42,60 34,44 Z" fill="#7d947b"/>
+      <path d="M64,70 C46,84 38,106 50,116 C66,106 74,86 64,70 Z" fill="#7d947b"/>
+      <path d="M92,94 C74,110 70,130 84,138 C100,126 104,106 92,94 Z" fill="#7d947b"/>
+      <ellipse cx="68" cy="52" rx="4.5" ry="6" transform="rotate(-18 68 52)" fill="#7d947b"/>
+      <ellipse cx="124" cy="76" rx="4" ry="5.5" transform="rotate(14 124 76)" fill="#7d947b"/>
+    </svg>
+
+    <!-- Top-Right Delicate Olive Branch -->
+    <svg class="absolute -top-2 -right-4 w-52 sm:w-68" viewBox="0 0 260 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(260,0) scale(-1,1)">
+        <path d="M-8,16 C50,42 114,66 196,100" stroke="#7d947b" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M40,36 C60,70 84,98 118,126" stroke="#7d947b" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M52,32 C68,14 92,12 104,24 C88,38 66,40 52,32 Z" fill="#7d947b"/>
+        <path d="M84,48 C104,30 128,30 138,42 C122,56 100,58 84,48 Z" fill="#7d947b"/>
+        <path d="M120,66 C140,48 164,50 174,62 C156,76 134,76 120,66 Z" fill="#7d947b"/>
+        <path d="M154,82 C176,66 200,70 210,84 C192,96 168,94 154,82 Z" fill="#7d947b"/>
+        <path d="M40,48 C20,60 10,80 20,92 C36,84 48,64 40,48 Z" fill="#7d947b"/>
+        <path d="M68,74 C50,88 42,110 54,120 C70,110 78,90 68,74 Z" fill="#7d947b"/>
+        <ellipse cx="74" cy="56" rx="4.5" ry="6" transform="rotate(-15 74 56)" fill="#7d947b"/>
+      </g>
+    </svg>
+
+    <!-- Bottom-Left Muted Sage Olive Tree Silhouette -->
+    <svg class="olive-sway-left absolute -bottom-6 -left-10 w-64 sm:w-96" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M148,365 C146,310 138,270 124,230 C112,196 118,162 104,132" stroke="#7d947b" stroke-width="18" stroke-linecap="round"/>
+      <path d="M150,310 C166,268 188,236 226,198" stroke="#7d947b" stroke-width="12" stroke-linecap="round"/>
+      <path d="M132,262 C104,236 80,214 54,192" stroke="#7d947b" stroke-width="9" stroke-linecap="round"/>
+      <path d="M126,216 C148,184 166,158 182,126" stroke="#7d947b" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="138" cy="148" rx="92" ry="52" fill="#7d947b"/>
+      <ellipse cx="86" cy="176" rx="64" ry="40" fill="#7d947b"/>
+      <ellipse cx="212" cy="172" rx="76" ry="46" fill="#7d947b"/>
+      <ellipse cx="166" cy="112" rx="68" ry="42" fill="#7d947b"/>
+      <ellipse cx="242" cy="204" rx="52" ry="30" fill="#7d947b"/>
+      <ellipse cx="64" cy="208" rx="46" ry="26" fill="#7d947b"/>
+      <ellipse cx="145" cy="360" rx="140" ry="24" fill="#7d947b"/>
+    </svg>
+
+    <!-- Bottom-Right Muted Sage Olive Tree Silhouette -->
+    <svg class="olive-sway-right absolute -bottom-6 -right-12 w-72 sm:w-[400px]" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(360,0) scale(-1,1)">
+        <path d="M150,365 C154,308 142,264 128,224 C116,188 122,158 112,126" stroke="#7d947b" stroke-width="19" stroke-linecap="round"/>
+        <path d="M154,304 C172,264 196,232 234,196" stroke="#7d947b" stroke-width="12" stroke-linecap="round"/>
+        <path d="M134,256 C108,228 84,206 58,184" stroke="#7d947b" stroke-width="9" stroke-linecap="round"/>
+        <path d="M130,210 C154,178 172,152 190,120" stroke="#7d947b" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="144" cy="142" rx="96" ry="54" fill="#7d947b"/>
+        <ellipse cx="90" cy="172" rx="66" ry="42" fill="#7d947b"/>
+        <ellipse cx="218" cy="168" rx="78" ry="48" fill="#7d947b"/>
+        <ellipse cx="172" cy="108" rx="70" ry="44" fill="#7d947b"/>
+        <ellipse cx="246" cy="202" rx="54" ry="30" fill="#7d947b"/>
+        <ellipse cx="148" cy="360" rx="145" ry="26" fill="#7d947b"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ==================== CENTERED APP CONTAINER ==================== -->
+  <div style="max-width: 1100px; margin: 0 auto; position: relative; z-index: 1;" class="px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-6">
+
+    <!-- 1) HEADER CARD -->
+    <header class="bg-[#fdfcfa]/95 backdrop-blur-sm border border-[#e6e1d8] rounded-3xl p-5 sm:p-7 shadow-[0_6px_24px_-8px_rgba(47,45,41,0.06)]">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6">
+
+        <!-- Left: Logo + Title Block -->
+        <div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-6 text-center sm:text-left">
+
+          <!-- Circular EM&CC Logo with clean brown SVG crest fallback -->
+          <div class="shrink-0 w-[90px] h-[90px] sm:w-[96px] sm:h-[96px] rounded-full bg-white p-1 border border-[#dfd8ce] shadow-sm overflow-hidden flex items-center justify-center">
+            <img
+              id="club-logo-img"
+              src="1000032295_2.jpg"
+              alt="EM&amp;CC Logo"
+              class="w-full h-full object-cover rounded-full"
+              onerror="handleLogoFallback(this)"
+            />
+            <svg id="club-logo-fallback" viewBox="0 0 120 120" class="w-full h-full hidden" aria-label="EM&amp;CC 2024 Crest">
+              <defs>
+                <path id="topArc" d="M 16,60 A 44,44 0 1,1 104,60" />
+                <path id="bottomArc" d="M 104,60 A 44,44 0 1,1 16,60" />
+              </defs>
+              <!-- Outer dark brown ring -->
+              <circle cx="60" cy="60" r="57" fill="#3d1e19" />
+              <!-- Inner white circle -->
+              <circle cx="60" cy="60" r="45" fill="#ffffff" />
+              <!-- Curved Club Text -->
+              <text fill="#ffffff" font-family="DM Sans, sans-serif" font-size="6.1" font-weight="700" letter-spacing="0.9">
+                <textPath href="#topArc" startOffset="50%" text-anchor="middle">ENGLISH MEDIA &amp; COMMUNICATION</textPath>
+              </text>
+              <text fill="#ffffff" font-family="DM Sans, sans-serif" font-size="6.8" font-weight="700" letter-spacing="1.2">
+                <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">UP AND BEYOND • 2024</textPath>
+              </text>
+              <!-- Three Stars -->
+              <polygon points="60,21 61.6,25.5 66.5,25.5 62.6,28.3 64,33 60,30.1 56,33 57.4,28.3 53.5,25.5 58.4,25.5" fill="#3d1e19" />
+              <polygon points="48,25 49,28 52,28 49.6,29.8 50.5,32.7 48,30.9 45.5,32.7 46.4,29.8 44,28 47,28" fill="#3d1e19" />
+              <polygon points="72,25 73,28 76,28 73.6,29.8 74.5,32.7 72,30.9 69.5,32.7 70.4,29.8 68,28 71,28" fill="#3d1e19" />
+              <!-- Laurel leaves left -->
+              <path d="M29,40 Q21,62 34,82" stroke="#3d1e19" stroke-width="2" fill="none" stroke-linecap="round" />
+              <ellipse cx="26" cy="48" rx="3" ry="5.5" transform="rotate(-30 26 48)" fill="#3d1e19" />
+              <ellipse cx="24" cy="59" rx="3" ry="5.5" transform="rotate(-12 24 59)" fill="#3d1e19" />
+              <ellipse cx="26" cy="70" rx="3" ry="5.5" transform="rotate(15 26 70)" fill="#3d1e19" />
+              <!-- Laurel leaves right -->
+              <path d="M91,40 Q99,62 86,82" stroke="#3d1e19" stroke-width="2" fill="none" stroke-linecap="round" />
+              <ellipse cx="94" cy="48" rx="3" ry="5.5" transform="rotate(30 94 48)" fill="#3d1e19" />
+              <ellipse cx="96" cy="59" rx="3" ry="5.5" transform="rotate(12 96 59)" fill="#3d1e19" />
+              <ellipse cx="94" cy="70" rx="3" ry="5.5" transform="rotate(-15 94 70)" fill="#3d1e19" />
+              <!-- Central Shield -->
+              <path d="M41,42 L60,36 L79,42 L79,66 Q79,80 60,88 Q41,80 41,66 Z" fill="#ffffff" stroke="#3d1e19" stroke-width="2.2" />
+              <path d="M42.5,43 L60,37.8 L60,61 L42.5,61 Z" fill="#3d1e19" />
+              <path d="M60,61 L77.5,61 L77.5,66 Q77.5,77.5 60,85.5 Z" fill="#3d1e19" />
+              <text x="60" y="97" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="800" fill="#3d1e19">EM&amp;CC 2024</text>
+            </svg>
+          </div>
+
+          <!-- Title & Eyebrow -->
+          <div class="min-w-0">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#efeae2] border border-[#e3ddd2] text-[11px] font-bold tracking-wider text-[#5a534a] uppercase mb-2">
+              <span class="font-tifinagh text-sm leading-none text-[#a85a4a]">ⵣ</span>
+              <span>YENNAYER 2977 • <span class="font-tifinagh font-normal tracking-normal text-xs">ⵢⴻⵏⵏⴰⵢⴻⵔ 2977</span></span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#2f2d29] tracking-tight leading-tight">
+              EM&amp;CC Yennayer 2977
+            </h1>
+
+            <p class="mt-2 text-sm sm:text-[15px] text-[#635e56] max-w-xl leading-relaxed">
+              Unseal 10 mystery Amazigh word envelopes to reveal Tifinagh, pronunciation, Arabic (RTL), and English meaning.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Copy Share Link Button -->
+        <div class="shrink-0">
+          <button
+            id="copy-link-btn"
+            onclick="copyShareLink()"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#b56756] hover:bg-[#a15949] active:scale-95 text-white text-sm font-semibold shadow-sm transition-all duration-200 whitespace-nowrap"
+          >
+            <span>Copy Share Link</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ==================== MYSTERY ENVELOPES MAIN VIEW ==================== -->
+    <main id="view-envelopes" class="space-y-5">
+
+      <!-- 2) CONTROLS BAR -->
+      <section class="bg-[#fdfcfa]/95 backdrop-blur-sm border border-[#e6e1d8] rounded-2xl px-4 py-3.5 sm:px-5 shadow-[0_4px_14px_-6px_rgba(47,45,41,0.05)] flex flex-col md:flex-row items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+          <span id="opened-counter" class="inline-flex items-center px-4 py-1.5 rounded-full bg-[#2f2d29] text-white text-xs sm:text-sm font-semibold tracking-wide">
+            0 / 10 Opened
+          </span>
+          <button
+            onclick="openAllEnvelopes()"
+            class="px-4 py-1.5 rounded-full bg-white hover:bg-[#f2efe9] border border-[#ddd7cc] text-[#3f3c37] text-xs sm:text-sm font-semibold transition-all active:scale-95"
+          >
+            Open All
+          </button>
+          <button
+            onclick="resetAllEnvelopes()"
+            class="px-4 py-1.5 rounded-full bg-white hover:bg-[#f2efe9] border border-[#ddd7cc] text-[#3f3c37] text-xs sm:text-sm font-semibold transition-all active:scale-95"
+          >
+            Reset All
+          </button>
+          <button
+            onclick="shuffleEnvelopes()"
+            class="px-4 py-1.5 rounded-full bg-white hover:bg-[#f2efe9] border border-[#ddd7cc] text-[#3f3c37] text-xs sm:text-sm font-semibold transition-all active:scale-95"
+          >
+            Shuffle
+          </button>
+        </div>
+
+        <p class="text-xs sm:text-[13px] text-[#706b63]">
+          Sealed fronts hide words until opened
+        </p>
+      </section>
+
+      <!-- 3) CATEGORY FILTER PILLS -->
+      <nav aria-label="Filter envelopes by category" class="flex flex-wrap items-center justify-center gap-2 py-1">
+        <button data-filter="ALL" onclick="setFilter('ALL')" class="filter-pill px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-[#2f2d29] text-white border border-[#2f2d29] shadow-sm">
+          ALL
+        </button>
+        <button data-filter="GREETINGS" onclick="setFilter('GREETINGS')" class="filter-pill px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-[#fdfcfa] text-[#5c574f] hover:bg-[#f0ece4] border border-[#dfd9ce]">
+          GREETINGS
+        </button>
+        <button data-filter="NATURE" onclick="setFilter('NATURE')" class="filter-pill px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-[#fdfcfa] text-[#5c574f] hover:bg-[#f0ece4] border border-[#dfd9ce]">
+          NATURE
+        </button>
+        <button data-filter="VALUES" onclick="setFilter('VALUES')" class="filter-pill px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-[#fdfcfa] text-[#5c574f] hover:bg-[#f0ece4] border border-[#dfd9ce]">
+          VALUES
+        </button>
+        <button data-filter="COMMUNITY" onclick="setFilter('COMMUNITY')" class="filter-pill px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-[#fdfcfa] text-[#5c574f] hover:bg-[#f0ece4] border border-[#dfd9ce]">
+          COMMUNITY
+        </button>
+      </nav>
+
+      <!-- 4) 2-COLUMN ENVELOPES GRID -->
+      <section id="envelopes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1 pb-10">
+        <!-- Dynamically rendered by JS -->
+      </section>
+    </main>
+
+  </div>
+
+  <!-- 5) FOCUS VIEW MODAL -->
+  <div id="focus-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1f1e1b]/45 backdrop-blur-sm modal-backdrop" onclick="handleModalBackdropClick(event)">
+    <div class="relative w-full max-w-2xl modal-content">
+      <button
+        onclick="closeFocusModal()"
+        aria-label="Close Focus View"
+        class="absolute -top-3 -right-3 z-20 w-10 h-10 rounded-full bg-[#2f2d29] hover:bg-[#46433d] text-white flex items-center justify-center shadow-lg transition-transform active:scale-95 text-xl leading-none"
+      >
+        &times;
+      </button>
+      <div id="focus-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-[#2f2d29] text-white text-sm font-semibold shadow-xl toast-enter">
+    Copied!
+  </div>
+
+  <script>
+    // =========================================================================
+    // LOGO FALLBACK HANDLER
+    // =========================================================================
+    function handleLogoFallback(img) {
+      img.classList.add("hidden");
+      const fallback = document.getElementById("club-logo-fallback");
+      if (fallback) fallback.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 10 AMAZIGH WORD ENVELOPES — SOFT, GENTLE PASTEL PALETTE
+    // =========================================================================
+    const INITIAL_ENVELOPES = [
+      {
+        id: 1,
+        title: "Envelope #1",
+        category: "GREETINGS",
+        word: "Assegwas Ameggaz",
+        tifinagh: "ⴰⵙⴳⴳⵯⴰⵙ ⴰⵎⴳⴳⴰⵣ",
+        arabic: "سنة سعيدة / عام أمازيغي سعيد",
+        english: "Happy New Year",
+        note: "The traditional Amazigh greeting exchanged during Yennayer celebrations.",
+        theme: {
+          bodyBg: "linear-gradient(145deg, #f7ecc8 0%, #edda9f 100%)",
+          flapLeft: "#f1e0a8",
+          flapRight: "#e6d08e",
+          flapTop: "#fbf3da",
+          sealBg: "radial-gradient(circle at 35% 30%, #c8746a, #9e4f46)",
+          pillBg: "rgba(92, 74, 34, 0.11)",
+          pillText: "#5c4a22",
+          textColor: "#382e18",
+          mutedText: "#6e5d38",
+          letterBg: "#ffffff",
+          accentBorder: "#e8d7a6"
+        }
+      },
+      {
+        id: 2,
+        title: "Envelope #2",
+        category: "GREETINGS",
+        word: "Azul",
+        tifinagh: "ⴰⵣⵓⵍ",
+        arabic: "مرحباً / تحية",
+        english: "Hello / Peace be upon you",
+        note: "A warm, welcoming greeting used across Amazigh communities in North Africa.",
+        theme: {
+          bodyBg: "linear-gradient(145deg, #f4dce2 0%, #e8c3cc 100%)",
+          flapLeft: "#ecd0d7",
+          flapRight: "#dfb8c2",
+          flapTop: "#f9e9ed",
+          sealBg: "radial-gradient(circle at 35% 30%, #6d5258, #4b363b)",
+          pillBg: "rgba(92, 54, 64, 0.11)",
+          pillText: "#5c3640",
+          textColor: "#382228",
+          mutedText: "#6e4b54",
+          letterBg: "#ffffff",
+          accentBorder: "#e5c2cb"
+        }
+      },
+      {
+        id: 3,
+        title: "Envelope #3",
+        category: "COMMUNITY",
+        word: "Tiwizi",
+        tifinagh: "ⵜⵉⵡⵉⵣⵉ",
+        arabic: "التعاون / التضامن الجماعي",
+        english: "Collective Solidarity / Cooperation",
+        note: "An ancestral tradition of neighbors coming together to help one another build or harvest.",
+        theme: {
+          bodyBg: "linear-gradient(145deg, #d7ebf2 0%, #b8dbe8 100%)",
+          flapLeft: "#c7e2ec",
+          flapRight: "#aecfde",
+          flapTop: "#e8f4f8",
+          sealBg: "radial-gradient(circle at 35% 30%, #cf895e, #a8643c)",
+          pillBg: "rgba(38, 76, 92, 0.11)",
+          pillText: "#264c5c",
+          textColor: "#1b333d",
+          mutedText: "#406575",
+          letterBg: "#ffffff",
+          accentBorder: "#bedce7"
+        }
+      },
+      {
+        id: 4,
+        title: "Envelope #4",
+        category: "COMMUNITY",
+        word: "Tajmaat",
+        tifinagh: "ⵜⴰⵊⵎⴰⵄⵜ",
+        arabic: "مجلس القرية / الجماعة",
+        english: "Village Assembly / Community Gathering",
+        note: "The traditional council where community wisdom, decisions, and solidarity come alive.",
+        theme: {
+          bodyBg: "linear-gradient(145deg, #d4e6f8 0%, #b4d2f2 100%)",
+          flapLeft: "#c2dbf5",
+          flapRight: "#a6c6eb",
+          flapTop: "#e6f0fc",
+          sealBg: "radial-gradient(circle at 35% 30%, #c0605d, #94413f)",
+          pillBg: "rgba(36, 66, 102, 0.11)",
+          pillText: "#244266",
+          textColor: "#192d47",
+          mutedText: "#3f5d80",
+          letterBg: "#ffffff",
+          accentBorder: "#b8d4f0"
+        }
+      },
+      {
+        id: 5,
+        title: "Envelope #5",
+        category: "VALUES",
+        word: "Tilelli",
+        tifinagh: "ⵜⵉⵍⴻⵍⵍⵉ",
+        arabic: "الحرية",
+        english: "Freedom / Liberty",
+        note: "A deeply cherished value at the heart of Amazigh identity and heritage.",
+        theme: {
+          bodyBg: "linear-gradient(145deg, #f3e4d8 0%, #e6cec0 100%)",
+          flapLeft: "#ebd8c9",
+          flapRight: "#dec2b0",
+          flapTop: "#f9efe7",
+          sealBg: "radial-gradient(circle at 35% 30%, #5e8999, #416877)",
+          pillBg: "rgba(92, 62, 46, 0.11)",
+          pillText: "#5c3e2e",
+          textColor: "#38261c",
+          mutedText: "#6f5343",
+          letterBg: "#ffffff",
+          accentBorder: "#e4ccbc"
+        }
+      },
+      {
+        id: 6,
+        title: "Envelope #6",
+        category: "VALUES",
+        word: "Tafat",
+        tifinagh: "ⵜⴰⴼⴰⵜ",
+        arabic: "النور / الأمل",
+        english: "Light / Brightness",
+        note: "Symbolizing hope, clarity, and the bright promise of a brand-new year.",
+        theme: {
+          bodyBg: "linear-gradient(145deg, #f5edd6 0%, #e9dbb8 100%)",
+          flapLeft: "#efe4c7",
+          flapRight: "#e1d1a8",
+          flapTop: "#faf4e6",
+          sealBg: "radial-gradient(circle at 35% 30%, #c07784, #96525e)",
+          pillBg: "rgba(92, 76, 40, 0.11)",
+          pillText: "#5c4c28",
+          textColor: "#382f1a",
+          mutedText: "#6d6040",
+          letterBg: "#ffffff",
+          accentBorder: "#e6d8b5"
+        }
+      },
+      {
+        id: 7,
+        title: "Envelope #7",
+        category: "COMMUNITY",
+        word: "Tamurt",
+        tifinagh: "ⵜⴰⵎⵓⵔⵜ",
+        arabic: "الوطن / الأرض",
+        english: "Homeland / Country",
+        note: "Expressing deep love and belonging to the land, mountains, and roots.",
+        theme: {
+          bodyBg: "linear-gradient(145deg, #f2d2d9 0%, #e3b2bd 100%)",
+          flapLeft: "#eac1ca",
+          flapRight: "#d9a2ae",
+          flapTop: "#f8e2e7",
+          sealBg: "radial-gradient(circle at 35% 30%, #5c3d46, #3d262d)",
+          pillBg: "rgba(96, 46, 58, 0.11)",
+          pillText: "#602e3a",
+          textColor: "#3b1c24",
+          mutedText: "#6e424c",
+          letterBg: "#ffffff",
+          accentBorder: "#e0b3bd"
+        }
+      },
+      {
+        id: 8,
+        title: "Envelope #8",
+        category: "NATURE",
+        word: "Aman",
+        tifinagh: "ⴰⵎⴰⵏ",
+        arabic: "الماء",
+        english: "Water (Source of Life)",
+        note: "In Amazigh proverb: 'Aman d iman' — Water is the soul of life.",
+        theme: {
+          bodyBg: "linear-gradient(145deg, #d4ece9 0%, #b5ded9 100%)",
+          flapLeft: "#c4e4e0",
+          flapRight: "#a7d3cd",
+          flapTop: "#e6f5f3",
+          sealBg: "radial-gradient(circle at 35% 30%, #c98658, #a36438)",
+          pillBg: "rgba(32, 82, 76, 0.11)",
+          pillText: "#20524c",
+          textColor: "#163834",
+          mutedText: "#3a6963",
+          letterBg: "#ffffff",
+          accentBorder: "#b6ded9"
+        }
+      },
+      {
+        id: 9,
+        title: "Envelope #9",
+        category: "NATURE",
+        word: "Itri",
+        tifinagh: "ⵉⵜⵔⵉ",
+        arabic: "نجمة",
+        english: "Star",
+        note: "A symbol of guidance, dreams, and the beauty of the winter night sky.",
+        theme: {
+          bodyBg: "linear-gradient(145deg, #dcecf4 0%, #c2dde9 100%)",
+          flapLeft: "#cde3ee",
+          flapRight: "#b3d2e1",
+          flapTop: "#eaf4f9",
+          sealBg: "radial-gradient(circle at 35% 30%, #c07466, #965246)",
+          pillBg: "rgba(40, 74, 92, 0.11)",
+          pillText: "#284a5c",
+          textColor: "#1b3340",
+          mutedText: "#45687a",
+          letterBg: "#ffffff",
+          accentBorder: "#c0dce9"
+        }
+      },
+      {
+        id: 10,
+        title: "Envelope #10",
+        category: "VALUES",
+        word: "Tayri",
+        tifinagh: "ⵜⴰⵢⵔⵉ",
+        arabic: "الحب / المودة",
+        english: "Love / Affection",
+        note: "A timeless word celebrating warmth, kindness, and deep affection for others.",
+        theme: {
+          bodyBg: "linear-gradient(145deg, #f3e6d6 0%, #e6d2bc 100%)",
+          flapLeft: "#ebdac7",
+          flapRight: "#dcc3a8",
+          flapTop: "#f9f1e7",
+          sealBg: "radial-gradient(circle at 35% 30%, #5e8da3, #416a7d)",
+          pillBg: "rgba(92, 68, 44, 0.11)",
+          pillText: "#5c442c",
+          textColor: "#382a1c",
+          mutedText: "#6f5841",
+          letterBg: "#ffffff",
+          accentBorder: "#e4cfb8"
+        }
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let envelopes = [...INITIAL_ENVELOPES];
+    let openedIds = new Set();
+    let activeFilter = "ALL";
+    let focusedEnvelopeId = null;
+
+    // Restore opened envelopes from URL hash if present
+    try {
+      const hash = window.location.hash;
+      if (hash && hash.includes("opened=")) {
+        const match = hash.match(/opened=([0-9,]+)/);
+        if (match && match[1]) {
+          match[1].split(",").forEach(n => {
+            const id = parseInt(n, 10);
+            if (!isNaN(id)) openedIds.add(id);
+          });
+        }
+      }
+    } catch (e) {}
+
+    // =========================================================================
+    // RENDER ENVELOPES
+    // =========================================================================
+    function renderEnvelopes() {
+      const grid = document.getElementById("envelopes-grid");
+      const filtered = activeFilter === "ALL"
+        ? envelopes
+        : envelopes.filter(env => env.category === activeFilter);
+
+      grid.innerHTML = filtered.map(env => buildEnvelopeHTML(env, false)).join("");
+      updateCounter();
+    }
+
+    function buildEnvelopeHTML(env, isModal) {
+      const isOpen = openedIds.has(env.id);
+      const t = env.theme;
+
+      if (!isOpen) {
+        return `
+          <article
+            class="envelope-card select-none cursor-pointer ${isModal ? 'shadow-2xl' : ''}"
+            style="background: ${t.bodyBg};"
+            onclick="toggleEnvelope(${env.id})"
+            aria-label="${env.title} (${env.category}) - Sealed"
+          >
+            <!-- Top Triangular Flap -->
+            <div class="envelope-flap" role="button" tabindex="0" aria-label="Open ${env.title}">
+              <svg viewBox="0 0 400 84" preserveAspectRatio="none" class="w-full h-full block">
+                <polygon points="0,0 200,82 0,82" fill="${t.flapLeft}" opacity="0.7" />
+                <polygon points="400,0 400,82 200,82" fill="${t.flapRight}" opacity="0.7" />
+                <polygon points="0,0 400,0 200,82" fill="${t.flapTop}" opacity="0.78" />
+                <line x1="0" y1="0" x2="200" y2="82" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" />
+                <line x1="400" y1="0" x2="200" y2="82" stroke="rgba(0,0,0,0.05)" stroke-width="1.2" />
+              </svg>
+              <div class="envelope-crease"></div>
+
+              <!-- Wax Seal -->
+              <button
+                type="button"
+                onclick="event.stopPropagation(); toggleEnvelope(${env.id})"
+                class="wax-seal"
+                style="background: ${t.sealBg};"
+                title="Click seal to open ${env.title}"
+                aria-label="Break wax seal on ${env.title}"
+              >
+                ⵣ
+              </button>
+            </div>
+
+            <!-- Envelope Front -->
+            <div class="px-6 pt-8 pb-6 sm:px-7 sm:pb-7 flex flex-col justify-between min-h-[168px]">
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest"
+                  style="background: ${t.pillBg}; color: ${t.pillText};"
+                >
+                  ${env.category}
+                </span>
+                <span class="font-serif italic text-xs sm:text-[13px]" style="color: ${t.mutedText};">
+                  Sealed Mystery
+                </span>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-3 my-4">
+                <h2 class="font-serif text-2xl sm:text-[28px] font-bold tracking-tight" style="color: ${t.textColor};">
+                  ${env.title}
+                </h2>
+                <span class="text-[11px] font-bold uppercase tracking-[0.14em]" style="color: ${t.mutedText};">
+                  MYSTERY WORD
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span class="text-xs font-medium" style="color: ${t.mutedText};">
+                  Yennayer 2977 • EM&amp;CC
+                </span>
+                <div class="flex items-center gap-2">
+                  ${!isModal ? `
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); openFocusModal(${env.id})"
+                    class="px-3.5 py-1.5 rounded-full bg-white/85 hover:bg-white text-[#2f2d29] text-xs font-semibold border border-black/5 shadow-sm transition-all active:scale-95"
+                  >
+                    Focus View
+                  </button>` : ''}
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); toggleEnvelope(${env.id})"
+                    class="px-4 py-1.5 rounded-full bg-white/95 hover:bg-white text-[#2f2d29] text-[11px] font-bold uppercase tracking-wider border border-black/10 shadow-sm transition-all active:scale-95"
+                  >
+                    OPEN LETTER
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      } else {
+        return `
+          <article
+            class="envelope-card ${isModal ? 'shadow-2xl' : ''}"
+            style="background: ${t.bodyBg};"
+            aria-label="${env.title} (${env.category}) - Opened"
+          >
+            <!-- Opened Top Strip -->
+            <div class="px-5 py-3 flex items-center justify-between border-b border-black/5" style="background: ${t.flapTop};">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full flex items-center justify-center text-white font-tifinagh text-xs shadow-sm" style="background: ${t.sealBg};">ⵣ</span>
+                <span class="font-serif font-bold text-sm" style="color: ${t.textColor};">${env.title}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider" style="background: ${t.pillBg}; color: ${t.pillText};">
+                  ${env.category}
+                </span>
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: ${t.mutedText};">
+                Unsealed
+              </span>
+            </div>
+
+            <!-- White Letter Card -->
+            <div class="p-4 sm:p-5">
+              <div class="letter-reveal rounded-2xl p-5 sm:p-6 shadow-sm border" style="background: ${t.letterBg}; border-color: ${t.accentBorder};">
+                <div class="text-center mb-3">
+                  <p class="font-tifinagh text-2xl sm:text-3xl font-bold tracking-wide text-[#2f2d29]">
+                    ${env.tifinagh}
+                  </p>
+                  <p class="font-serif text-lg sm:text-xl font-semibold text-[#47433c] mt-1">
+                    ${env.word}
+                  </p>
+                </div>
+
+                <div class="my-3.5 h-px bg-[#ebe6de]"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-center">
+                  <div dir="rtl" class="rounded-xl p-3 bg-[#f8f6f2] border border-[#ece7df]">
+                    <span class="block text-[10px] font-sans font-bold uppercase tracking-wider text-[#7d776d] mb-1">العربية</span>
+                    <p class="font-arabic text-base sm:text-lg font-bold text-[#2f2d29]">
+                      ${env.arabic}
+                    </p>
+                  </div>
+                  <div class="rounded-xl p-3 bg-[#f8f6f2] border border-[#ece7df]">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-[#7d776d] mb-1">English</span>
+                    <p class="text-sm sm:text-base font-bold text-[#2f2d29]">
+                      ${env.english}
+                    </p>
+                  </div>
+                </div>
+
+                <p class="mt-3.5 text-xs sm:text-[13px] text-center italic text-[#635e56] leading-relaxed">
+                  “${env.note}”
+                </p>
+
+                <div class="mt-4 pt-3 border-t border-[#efece6] flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[11px] font-medium text-[#7d776d]">
+                    Yennayer 2977 • EM&amp;CC
+                  </span>
+                  <div class="flex items-center gap-2">
+                    ${!isModal ? `
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); openFocusModal(${env.id})"
+                      class="px-3.5 py-1.5 rounded-full bg-[#f5f2ec] hover:bg-[#eae5dc] text-[#2f2d29] text-xs font-semibold border border-[#dfd9ce] transition-all active:scale-95"
+                    >
+                      Focus View
+                    </button>` : ''}
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); toggleEnvelope(${env.id})"
+                      class="px-4 py-1.5 rounded-full bg-[#2f2d29] hover:bg-[#44413b] text-white text-xs font-semibold transition-all active:scale-95"
+                    >
+                      Close / Seal
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+    }
+
+    function updateCounter() {
+      const el = document.getElementById("opened-counter");
+      if (el) el.textContent = `${openedIds.size} / ${INITIAL_ENVELOPES.length} Opened`;
+    }
+
+    function syncUrlHash() {
+      try {
+        if (openedIds.size > 0) {
+          const list = Array.from(openedIds).sort((a, b) => a - b).join(",");
+          history.replaceState(null, "", `#opened=${list}`);
+        } else {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // ENVELOPE ACTIONS
+    // =========================================================================
+    function toggleEnvelope(id) {
+      if (openedIds.has(id)) {
+        openedIds.delete(id);
+      } else {
+        openedIds.add(id);
+      }
+      syncUrlHash();
+      renderEnvelopes();
+      if (focusedEnvelopeId === id) {
+        renderFocusModal(id);
+      }
+    }
+
+    function openAllEnvelopes() {
+      INITIAL_ENVELOPES.forEach(env => openedIds.add(env.id));
+      syncUrlHash();
+      renderEnvelopes();
+      showToast("All 10 envelopes unsealed!");
+    }
+
+    function resetAllEnvelopes() {
+      openedIds.clear();
+      syncUrlHash();
+      renderEnvelopes();
+      showToast("All envelopes sealed again.");
+    }
+
+    function shuffleEnvelopes() {
+      for (let i = envelopes.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [envelopes[i], envelopes[j]] = [envelopes[j], envelopes[i]];
+      }
+      renderEnvelopes();
+      showToast("Envelopes shuffled!");
+    }
+
+    function setFilter(category) {
+      activeFilter = category;
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        const isActive = btn.dataset.filter === category;
+        btn.className = isActive
+          ? "filter-pill px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-[#2f2d29] text-white border border-[#2f2d29] shadow-sm"
+          : "filter-pill px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-[#fdfcfa] text-[#5c574f] hover:bg-[#f0ece4] border border-[#dfd9ce]";
+      });
+      renderEnvelopes();
+    }
+
+    // =========================================================================
+    // FOCUS VIEW MODAL
+    // =========================================================================
+    function openFocusModal(id) {
+      focusedEnvelopeId = id;
+      renderFocusModal(id);
+      const modal = document.getElementById("focus-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function renderFocusModal(id) {
+      const env = INITIAL_ENVELOPES.find(e => e.id === id);
+      if (!env) return;
+      document.getElementById("focus-modal-body").innerHTML = buildEnvelopeHTML(env, true);
+    }
+
+    function closeFocusModal() {
+      focusedEnvelopeId = null;
+      const modal = document.getElementById("focus-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target.id === "focus-modal") closeFocusModal();
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && focusedEnvelopeId !== null) closeFocusModal();
+    });
+
+    // =========================================================================
+    // COPY SHARE LINK & TOAST
+    // =========================================================================
+    function copyShareLink() {
+      const textarea = document.createElement("textarea");
+      textarea.value = window.location.href;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied! Share link is ready.");
+      } catch (err) {
+        showToast("Link ready in address bar!");
+      }
+      document.body.removeChild(textarea);
+
+      const btn = document.getElementById("copy-link-btn");
+      const original = btn.innerHTML;
+      btn.innerHTML = "<span>Copied!</span>";
+      setTimeout(() => { btn.innerHTML = original; }, 1800);
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => { toast.classList.add("hidden"); }, 2200);
+    }
+
+    // Initialize
+    window.addEventListener("DOMContentLoaded", () => {
+      renderEnvelopes();
+    });
+  </script>
+</body>
+</html>
